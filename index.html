@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自主學習計畫診斷器</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght=300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        /* 載入中動畫 */
+        .dot-flashing {
+            position: relative;
+            width: 10px;
+            height: 10px;
+            border-radius: 5px;
+            background-color: #64748b;
+            color: #64748b;
+            animation: dot-flashing 1s infinite linear alternate;
+            animation-delay: .5s;
+        }
+        .dot-flashing::before, .dot-flashing::after {
+            content: '';
+            display: inline-block;
+            position: absolute;
+            top: 0;
+        }
+        .dot-flashing::before {
+            left: -15px;
+            width: 10px;
+            height: 10px;
+            border-radius: 5px;
+            background-color: #64748b;
+            color: #64748b;
+            animation: dot-flashing 1s infinite linear alternate;
+            animation-delay: 0s;
+        }
+        .dot-flashing::after {
+            left: 15px;
+            width: 10px;
+            height: 10px;
+            border-radius: 5px;
+            background-color: #64748b;
+            color: #64748b;
+            animation: dot-flashing 1s infinite linear alternate;
+            animation-delay: 1s;
+        }
+        @keyframes dot-flashing {
+            0% { background-color: #64748b; }
+            50%, 100% { background-color: #cbd5e1; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between">
+
+    <!-- 導覽列 -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-slate-700 text-white p-2 rounded-lg">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-800">自主學習計畫診斷器</h1>
+                    <p class="text-xs text-slate-500">基於 SMART 原則的題目優化指引</p>
+                </div>
+            </div>
+            <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-medium border border-slate-200">
+                AI 智慧輔助
+            </span>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="max-w-4xl w-full mx-auto px-4 py-8 flex-grow">
+        
+        <!-- 前言簡介 -->
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-6 md:p-8 text-white shadow-md mb-8">
+            <h2 class="text-2xl font-bold mb-3 flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-amber-400 w-6 h-6"></i> 寫好自主學習第一步：定個好題目！
+            </h2>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                自主學習最常遇到的瓶頸是「題目太空泛」或「難以實作」。本診斷器依據 <strong>SMART 原則</strong>（Specific 具體、Measurable 可衡量、Achievable 可達成、Relevant 相關性、Time-bound 有時限）為你的主題把脈，幫助你找出計畫盲點，寫出教授眼前一亮的自主學習計畫！
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6 text-center text-xs">
+                <div class="bg-slate-700/50 p-2.5 rounded-lg border border-slate-600/30">
+                    <div class="font-bold text-slate-300">S</div>
+                    <div class="scale-90 text-slate-400">Specific 具體</div>
+                </div>
+                <div class="bg-slate-700/50 p-2.5 rounded-lg border border-slate-600/30">
+                    <div class="font-bold text-slate-300">M</div>
+                    <div class="scale-90 text-slate-400">Measurable 衡量</div>
+                </div>
+                <div class="bg-slate-700/50 p-2.5 rounded-lg border border-slate-600/30">
+                    <div class="font-bold text-slate-300">A</div>
+                    <div class="scale-90 text-slate-400">Achievable 達成</div>
+                </div>
+                <div class="bg-slate-700/50 p-2.5 rounded-lg border border-slate-600/30">
+                    <div class="font-bold text-slate-300">R</div>
+                    <div class="scale-90 text-slate-400">Relevant 相關</div>
+                </div>
+                <div class="bg-slate-700/50 p-2.5 rounded-lg border border-slate-600/30 col-span-2 sm:col-span-1">
+                    <div class="font-bold text-slate-300">T</div>
+                    <div class="scale-90 text-slate-400">Time-bound 時限</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 輸入與操作面板 -->
+        <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-8">
+            <div class="mb-6">
+                <label for="topic-input" class="block text-slate-700 font-bold mb-2 flex items-center gap-2 text-base md:text-lg">
+                    <i data-lucide="pencil-line" class="text-slate-600 w-5 h-5"></i> 我的暫定自主學習題目
+                </label>
+                <div class="relative">
+                    <input type="text" id="topic-input" 
+                           placeholder="例如：探討人工智慧的應用、Python 程式學習、研究台灣茶葉歷史..." 
+                           class="w-full pl-4 pr-12 py-3.5 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-slate-500 text-slate-800 placeholder-slate-400 transition-all text-sm md:text-base">
+                    <button id="clear-btn" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors hidden">
+                        <i data-lucide="x-circle" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-2 items-center">
+                    <span class="text-xs text-slate-500">熱門靈感範例（點擊可直接填入）：</span>
+                    <button onclick="fillExample('研究網頁設計並做出一個個人網站')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full transition-colors">個人網頁設計</button>
+                    <button onclick="fillExample('我想學好英文')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full transition-colors">學好英文</button>
+                    <button onclick="fillExample('高中生壓力來源與調適方式')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full transition-colors">心理學微論文</button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="diagnose-btn" class="flex-grow bg-slate-800 hover:bg-slate-700 text-white font-medium py-3.5 px-6 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2">
+                    <i data-lucide="activity" class="w-5 h-5"></i>
+                    <span>送出診斷</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 錯誤提示訊息 (Custom Modal) -->
+        <div id="error-toast" class="hidden bg-red-50 border-l-4 border-red-500 p-4 rounded-xl mb-8 flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="text-red-500 w-5 h-5 mt-0.5 flex-shrink-0"></i>
+            <div>
+                <h4 class="font-bold text-red-800 text-sm">診斷失敗</h4>
+                <p id="error-message" class="text-red-700 text-xs mt-1">請填寫您的自主學習題目再進行診斷。</p>
+            </div>
+        </div>
+
+        <!-- Loading 狀態區 -->
+        <div id="loading-area" class="hidden bg-white rounded-2xl p-12 shadow-sm border border-slate-200 text-center mb-8">
+            <div class="flex flex-col items-center justify-center space-y-6">
+                <div class="flex items-center space-x-2">
+                    <div class="dot-flashing"></div>
+                </div>
+                <div class="space-y-1">
+                    <p class="font-bold text-slate-700 text-base">正在使用 SMART 指標分析你的題目...</p>
+                    <p class="text-xs text-slate-400">這通常需要幾秒鐘的時間，請稍候</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 診斷結果區 -->
+        <div id="result-area" class="hidden space-y-8 animate-fade-in">
+            
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- 結果標頭 -->
+                <div class="bg-slate-800 p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs bg-slate-700 text-slate-200 px-3 py-1 rounded-full border border-slate-600">診斷報告書</span>
+                        <h3 id="result-original-title" class="text-lg md:text-xl font-bold mt-2"></h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">整體推薦度</span>
+                            <span id="result-score" class="text-2xl font-black text-amber-400">B-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 md:p-8 space-y-8">
+                    <!-- 引導反思 -->
+                    <div>
+                        <h4 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="help-circle" class="text-slate-600 w-5 h-5"></i> 核心引導反思（請試著回答這三個問題）
+                        </h4>
+                        <div id="reflection-questions" class="grid md:grid-cols-3 gap-4">
+                            <!-- JS 動態生成 -->
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- SMART 評估列表 -->
+                    <div>
+                        <h4 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="check-square" class="text-slate-600 w-5 h-5"></i> SMART 深度剖析
+                        </h4>
+                        <div id="smart-criteria" class="space-y-4">
+                            <!-- JS 動態生成 -->
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- 優化與建議 -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- 修改建議 -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h5 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                <i data-lucide="lightbulb" class="text-amber-500 w-5 h-5"></i> 具體修改方針
+                            </h5>
+                            <p id="suggestions-text" class="text-slate-600 text-sm leading-relaxed whitespace-pre-wrap"></p>
+                        </div>
+
+                        <!-- 題目優化對比 -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <h5 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                    <i data-lucide="git-compare" class="text-slate-600 w-5 h-5"></i> 推薦題目示範
+                                </h5>
+                                <div class="space-y-3 mt-4">
+                                    <div class="bg-red-50/50 border border-red-100 p-3 rounded-lg">
+                                        <span class="text-xs font-bold text-red-600 block mb-1">調整前（原題目）</span>
+                                        <p id="compare-before" class="text-sm text-slate-600 line-through"></p>
+                                    </div>
+                                    <div class="bg-emerald-50/50 border border-emerald-100 p-3 rounded-lg">
+                                        <span class="text-xs font-bold text-emerald-600 block mb-1">推薦調整後題目（更精準）</span>
+                                        <p id="compare-after" class="text-sm font-bold text-slate-800"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-slate-200 flex justify-end">
+                                <button id="copy-btn" class="text-xs flex items-center gap-1.5 text-slate-600 hover:text-slate-800 font-medium">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <span>複製推薦題目</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 免責聲明與引導 -->
+            <div class="bg-slate-100 border border-slate-200 rounded-xl p-4 text-center">
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    💡 本診斷報告由 AI 協同生成。請記住，自主學習計畫最寶貴的是你的「探究熱忱」與「學習歷程紀錄」。<br>
+                    修正好題目後，就可以開始著手規劃每週的學習進度囉！
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-400 space-y-2">
+            <p>© 2026 自主學習計畫診斷器 | 為高中生設計的題目優化指引</p>
+            <p>本系統使用 Gemini-2.5-Flash 提供即時語意與 SMART 指標分析支援</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        // 初始化 Lucide 圖標
+        lucide.createIcons();
+
+        // API 金鑰與設定
+        const apiKey = ""; // 使用執行環境內嵌的金鑰，因此維持空字串
+
+        // DOM 元素
+        const topicInput = document.getElementById('topic-input');
+        const clearBtn = document.getElementById('clear-btn');
+        const diagnoseBtn = document.getElementById('diagnose-btn');
+        const errorToast = document.getElementById('error-toast');
+        const errorMessage = document.getElementById('error-message');
+        const loadingArea = document.getElementById('loading-area');
+        const resultArea = document.getElementById('result-area');
+
+        // 結果欄位 DOM
+        const resultOriginalTitle = document.getElementById('result-original-title');
+        const resultScore = document.getElementById('result-score');
+        const reflectionQuestions = document.getElementById('reflection-questions');
+        const smartCriteria = document.getElementById('smart-criteria');
+        const suggestionsText = document.getElementById('suggestions-text');
+        const compareBefore = document.getElementById('compare-before');
+        const compareAfter = document.getElementById('compare-after');
+        const copyBtn = document.getElementById('copy-btn');
+
+        // 輸入框監聽（顯示/隱藏清除按鈕）
+        topicInput.addEventListener('input', () => {
+            if (topicInput.value.trim() !== '') {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        });
+
+        // 清除按鈕
+        clearBtn.addEventListener('click', () => {
+            topicInput.value = '';
+            clearBtn.classList.add('hidden');
+            topicInput.focus();
+        });
+
+        // 快捷範例填入
+        function fillExample(text) {
+            topicInput.value = text;
+            clearBtn.classList.remove('hidden');
+            errorToast.classList.add('hidden');
+        }
+
+        // 顯示錯誤訊息
+        function showError(msg) {
+            errorMessage.textContent = msg;
+            errorToast.classList.remove('hidden');
+            errorToast.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // 複製推薦題目到剪貼簿 (依照規範使用 document.execCommand)
+        copyBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = compareAfter.textContent;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                // 暫時修改按鈕文字反饋
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-emerald-600"></i><span class="text-emerald-600">已複製！</span>`;
+                lucide.createIcons();
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    lucide.createIcons();
+                }, 2000);
+            } catch (err) {
+                console.error('無法複製題目', err);
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // 串接 Gemini 2.5 Flash API (實作指數型退避與錯誤處理)
+        async function fetchDiagnosis(userTopic) {
+            const systemPrompt = `
+You are an expert high school academic advisor who helps students improve their Independent Study projects (自主學習計畫) using the SMART principles.
+Analyze the user's proposed topic: "${userTopic}".
+
+You must provide a structured evaluation in JSON format only. The JSON must exactly match this structure:
+{
+  "rating": "A" or "B+" or "B" or "C" or "D",
+  "questions": [
+    "Question 1?",
+    "Question 2?",
+    "Question 3?"
+  ],
+  "smart": {
+    "S": { "status": "excellent" | "warning" | "danger", "title": "Specific (具體性)", "desc": "Explanation of how specific it is and how to improve." },
+    "M": { "status": "excellent" | "warning" | "danger", "title": "Measurable (可衡量性)", "desc": "How can learning outcomes be measured?" },
+    "A": { "status": "excellent" | "warning" | "danger", "title": "Achievable (可達成性)", "desc": "Is it realistic within 18 weeks?" },
+    "R": { "status": "excellent" | "warning" | "danger", "title": "Relevant (相關性)", "desc": "How is it linked to personal interest or future plans?" },
+    "T": { "status": "excellent" | "warning" | "danger", "title": "Time-bound (有時限)", "desc": "Does it fit the timeline well?" }
+  },
+  "suggestions": "Detailed suggestions (in Chinese) containing bullet points on how to make the topic better.",
+  "recommendedTopic": "The optimized topic name (in Chinese)"
+}
+
+Ensure:
+- Response is valid JSON.
+- Reflection questions are deeply thought-provoking, specific to the student's field, helping them realize what they missed (e.g., "Is it too broad? Is the scope practical?").
+- Language must be Traditional Chinese (Taiwan), encouraging, professional, and accessible to high schoolers.
+`;
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: `請幫我分析以下自主學習題目：${userTopic}` }]
+                }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            // 指數型退避重試邏輯 (最大 5 次)
+            let attempts = 0;
+            const maxAttempts = 5;
+            let delay = 1000;
+
+            while (attempts < maxAttempts) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (rawText) {
+                            return JSON.parse(rawText);
+                        }
+                    } else if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
+                        // 出現 Rate limit 或 Server 暫時錯誤，進行退避重試
+                    } else {
+                        throw new Error(`API 請求失敗: 狀態碼 ${response.status}`);
+                    }
+                } catch (error) {
+                    console.error(`嘗試第 ${attempts + 1} 次時失敗:`, error);
+                }
+
+                attempts++;
+                if (attempts < maxAttempts) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2; // 指數級增加延遲
+                }
+            }
+            throw new Error("無法連接至 AI 服務，可能是網路問題或流量過載，請稍後再試。");
+        }
+
+        // 點擊送出診斷
+        diagnoseBtn.addEventListener('click', async () => {
+            const userTopic = topicInput.value.trim();
+
+            // 防呆與欄位驗證
+            if (!userTopic) {
+                showError("請輸入您暫定的自主學習題目。例如：「我想學網頁設計與寫網頁」。");
+                return;
+            }
+
+            if (userTopic.length < 2) {
+                showError("輸入題目太短囉！請至少輸入 2 個字以上的題目脈絡。");
+                return;
+            }
+
+            // UI 狀態切換
+            errorToast.classList.add('hidden');
+            resultArea.classList.add('hidden');
+            loadingArea.classList.remove('hidden');
+            diagnoseBtn.disabled = true;
+            diagnoseBtn.classList.add('opacity-50');
+
+            try {
+                // 取得 AI 診斷資料
+                const diagnosis = await fetchDiagnosis(userTopic);
+                
+                // 渲染結果
+                renderResult(userTopic, diagnosis);
+
+                // 顯示結果
+                loadingArea.classList.add('hidden');
+                resultArea.classList.remove('hidden');
+                resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            } catch (error) {
+                console.error("診斷流程出錯", error);
+                loadingArea.classList.add('hidden');
+                showError(error.message || "發生未知錯誤，請檢視網路連線後重新嘗試。");
+            } finally {
+                diagnoseBtn.disabled = false;
+                diagnoseBtn.classList.remove('opacity-50');
+            }
+        });
+
+        // 渲染結果介面
+        function renderResult(originalTopic, data) {
+            // 標題與基本評級
+            resultOriginalTitle.textContent = `「${originalTopic}」`;
+            resultScore.textContent = data.rating || "B-";
+
+            // 設置等級顏色
+            const ratingClasses = {
+                "A": "text-emerald-500", "B+": "text-teal-500", "B": "text-slate-700",
+                "C": "text-amber-500", "D": "text-red-500"
+            };
+            resultScore.className = `text-3xl font-black ${ratingClasses[data.rating] || 'text-slate-700'}`;
+
+            // 1. 引導反思問題渲染 (3 條)
+            reflectionQuestions.innerHTML = '';
+            if (data.questions && data.questions.length > 0) {
+                data.questions.slice(0, 3).forEach((q, idx) => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 border border-slate-200 p-4 rounded-xl flex items-start gap-3";
+                    card.innerHTML = `
+                        <span class="w-6 h-6 bg-slate-700 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+                            ${idx + 1}
+                        </span>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-800 leading-snug">${q}</p>
+                        </div>
+                    `;
+                    reflectionQuestions.appendChild(card);
+                });
+            }
+
+            // 2. SMART 剖析列表渲染
+            smartCriteria.innerHTML = '';
+            const statusIcons = {
+                excellent: { icon: "check-circle", color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-100", tag: "表現優異" },
+                warning: { icon: "alert-circle", color: "text-amber-600", bg: "bg-amber-50", border: "border-amber-100", tag: "尚有改進空間" },
+                danger: { icon: "x-circle", color: "text-red-600", bg: "bg-red-50", border: "border-red-100", tag: "亟待明確規畫" }
+            };
+
+            const smartKeys = ['S', 'M', 'A', 'R', 'T'];
+            smartKeys.forEach(key => {
+                const item = data.smart[key];
+                if (item) {
+                    const conf = statusIcons[item.status] || statusIcons.warning;
+                    const block = document.createElement('div');
+                    block.className = `${conf.bg} border ${conf.border} rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4`;
+                    block.innerHTML = `
+                        <div class="flex items-start gap-3">
+                            <span class="font-black text-2xl ${conf.color} w-8 block text-center">${key}</span>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h5 class="font-bold text-slate-800 text-sm">${item.title}</h5>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded-full border ${conf.color} ${conf.bg} font-medium">${conf.tag}</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+                            </div>
+                        </div>
+                        <div class="${conf.color} hidden md:block">
+                            <i data-lucide="${conf.icon}" class="w-6 h-6"></i>
+                        </div>
+                    `;
+                    smartCriteria.appendChild(block);
+                }
+            });
+
+            // 3. 建議與對比
+            suggestionsText.textContent = data.suggestions || "無提供建議";
+            compareBefore.textContent = originalTopic;
+            compareAfter.textContent = data.recommendedTopic || "無推薦題目";
+
+            // 重新初始化 Lucide 圖標以套用在動態內容上
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
